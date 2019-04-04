@@ -6,10 +6,10 @@ This wiki is the main source of documentation for **users** working with (or con
 
 ## Navigation
 
-About openCEM             | Installation               | Documentation            | Community
-:------------------------ | :------------------------- | :----------------------- | :-------------------
-![](img/about.svg)        | ![](img/install.svg)       | ![](img/docs.svg)        | ![](img/develop.svg)
-[About openCEM](About.md) | [Installation](Install.md) | [Documentation](Docs.md) | [Community](Dev.md)
+About openCEM                                                    | Installation                                                      | Documentation                                                   | Community
+:--------------------------------------------------------------- | :---------------------------------------------------------------- | :-------------------------------------------------------------- | :---------------------------------------------------------
+![](img/about.svg)                                               | ![](img/install.svg)                                              | ![](img/docs.svg)                                               | ![](img/develop.svg)
+[About openCEM](https://github.com/CEMOsuite/openCEM/wiki/About) | [Installation](https://github.com/CEMOsuite/openCEM/wiki/Install) | [Documentation](https://github.com/CEMOsuite/openCEM/wiki/Docs) | [Community](https://github.com/CEMOsuite/openCEM/wiki/Dev)
 
 ## Questions or help
 
