@@ -45,7 +45,7 @@ Other solvers supported by openCEM:
 To obtain a copy of openCEM you have to either download this repository or clone it using git. Clone openCEM from this repository
 
 ```bash
-git clone https://bitbucket.org/itpanalyitics/opencem-beta.git
+git clone https://github.com/openCEMorg/openCEM.git
 ```
 Note: Pip package for openCEM coming soon.
 
