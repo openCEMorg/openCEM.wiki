@@ -11,5 +11,7 @@ We are still developing several features for openCEM, including:
 - Additional technologies
 - Code tidy up (coverage, pylint warnings)
 - Documentation
+- docker images and dependency support (eg. pypi and conda)
+- continuous integration for repository unit tests
 
 Return to the [home page](Home.md)
