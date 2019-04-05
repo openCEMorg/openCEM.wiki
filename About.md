@@ -18,4 +18,4 @@ Luke McCarthy, Liam Ketchup, Zach Davis, Samuel Chalela, Madeline Xu,Xiaomin Hao
 
 
 
-Return to the [home page](Home.md)
+Return to the [home page](https://github.com/CEMOsuite/openCEM/wiki/Dev/Home))
