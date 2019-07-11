@@ -19,4 +19,4 @@ Luke McCarthy, Liam Ketchup, Zach Davis, Samuel Chalela, Madeline Xu, Xiaomin Ha
 ### Advisory panel
 Olver Woldring, Iain MacGill, Felicity Ruby, Muriel Watt, Keith Lovegrove, Rob Passey, Simon Franklin
 
-Return to the [home page](https://github.com/CEMOsuite/openCEM/wiki/Dev/Home))
+Return to the [home page](Home)

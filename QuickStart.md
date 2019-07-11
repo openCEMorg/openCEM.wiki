@@ -107,3 +107,5 @@ Note: Exogenous build/retirement instructions will be obeyed to the build limits
 ### `all_tech_per_zone`
 
 **For advanced users only. Do not modify**. The field `all_tech_per_zone` defines which technologies are enabled for each of the NEM planning zones. See the module `cemo.const` (`cemo/const.py`) for a dictionary reference of zones and technologies in openCEM.
+
+Return to the [home page](Home)

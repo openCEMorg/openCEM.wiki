@@ -28,7 +28,7 @@ If openCEM dependencies conflict with dependencies for other projects installed 
 
 ## Solver
 
-Thanks to Pyomo, openCEM supports a range of open source and commercial solvers. By default, openCEM uses the COIN-OR Cbc solver. Visit <https://projects.coin-or.org/Cbc> to obtain a copy of Cbc.
+Thanks to Pyomo, openCEM supports a range of open source and commercial solvers. By default, openCEM uses the COIN-OR Cbc solver. Visit the [Cbc project page](https://github.com/coin-or/Cbc) for more information.
 
 The recommended source for CBC is the [`coincbc` package](https://anaconda.org/conda-forge/coincbc) from Anaconda Cloud, which supports fairly recent binaries for Linux and OS-X.
 
@@ -64,4 +64,4 @@ pytest --solver=glpk
 64 passed in 7.38 seconds
 ```
 
-Return to the [home page](Home.md), or to the [Technical documentation page](Docs.md) for usage instructions and more.
+Return to the [home page](Home), or to the [Technical documentation page](Docs) for usage instructions and more.

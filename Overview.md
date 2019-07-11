@@ -123,4 +123,4 @@ openCEM offers the following policy constraints for scenarios:
 
 These constraints either penalise or enforce hard limits that influence capacity and dispatch decisions in simulations. Model decisions seek to find the least total cost of running the system under any combination of specified policies.
 
-Return to the [home page](Home.md)
+Return to the [home page](Home)

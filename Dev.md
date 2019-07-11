@@ -14,4 +14,4 @@ We are still developing several features for openCEM, including:
 - docker images and dependency support (eg. pypi and conda)
 - continuous integration for repository unit tests
 
-Return to the [home page](https://github.com/CEMOsuite/openCEM/wiki/Dev/Home)
+Return to the [home page](Home)
