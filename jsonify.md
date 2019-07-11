@@ -92,14 +92,14 @@ An example of such a set is`zones_per_region` which looks like the following
 The following variables are stored as Complex Sets.
 
 Set                        | Description
-:------------------------- | :-----------------------------------------------------------------
+:------------------------- | :---------------------------------------------------------------
 `zones_per_region`         | list of regions with a list of zones per region
 `gen_tech_per_zone`        | list of zones with a list of generator types per zone
 `fuel_gen_tech_per_zone`   | list of zones with a list of fuel generator types per zone
 `retire_gen_tech_per_zone` | list of zones with a list of retireable generator types per zone
 `hyb_tech_per_zone`        | list of zones with a list of hybrid generator types per zone
 `stor_tech_per_zone`       | list of zones with a list of storage devices per zone
-`intercon_per_zone`      | list of zones with a list of transmission links to other zones
+`intercon_per_zone`        | list of zones with a list of transmission links to other zones
 
 ## Params
 
@@ -125,17 +125,17 @@ These parameters are simple to store as just a value against the paramter name. 
 
 The following variables are stored as scalar parameters:
 
-Parameter                 | Description
-:------------------------ | :------------------------------------------------------------------
-`cost_unserved`           | Cost penalty $/MWh for unserved energy in any region
-`cost_emit`               | Cost penalty in $/kg for total emissions from fuel based generators
-`cost_trans`              | Usage cost in $/MWh for energy transmission between zones
-`all_tech_discount_rate` | Yearly discount rate for combined investment
-`year_correction_factor`  | Scaling factors to adjust all calculations to a per year basis
-`intercon_fixed_charge_rate`|Fixed charge rate for transmission builds
-`emit_limit`              | Emission rate cap NEM wide region
-`nem_ret_ratio`           | Renewable energy target expressed as a ratio of total generation
-`nem_ret_gwh`             | Renewable energy target expressed as GWh
+Parameter                    | Description
+:--------------------------- | :------------------------------------------------------------------
+`cost_unserved`              | Cost penalty $/MWh for unserved energy in any region
+`cost_emit`                  | Cost penalty in $/kg for total emissions from fuel based generators
+`cost_trans`                 | Usage cost in $/MWh for energy transmission between zones
+`all_tech_discount_rate`     | Yearly discount rate for combined investment
+`year_correction_factor`     | Scaling factors to adjust all calculations to a per year basis
+`intercon_fixed_charge_rate` | Fixed charge rate for transmission builds
+`emit_limit`                 | Emission rate cap NEM wide region
+`nem_ret_ratio`              | Renewable energy target expressed as a ratio of total generation
+`nem_ret_gwh`                | Renewable energy target expressed as GWh
 
 ### Maps with Scalar Keys
 
@@ -187,26 +187,25 @@ Parameters that are Maps with Complex keys have a slightly different encoding to
 The following are the parameters that are so encoded:
 
 Parameter              | Description                                                               | Indexed by                  | Indexed as
-:--------------------- | :------------------------------------------------------------------------ | :-------------------------- | :-----------------------------------
+:--------------------- | :------------------------------------------------------------------------ | :-------------------------- | :------------------------
 `cost_gen_build`       | Build cost in $/MW for generator types in different zones                 | `gen_tech_in_zones`         | `[zone,tech]`
 `cost_stor_build`      | Build cost in $/MW for storage types in different zones                   | `stor_tech_in_zones`        | `[zone,tech]`
 `cost_hyb_build`       | Build cost in $/MW for hybrid generator types in different zones          | `hyb_tech_in_zones`         | `[zone,tech]`
-`cost_intercon_build`       | Build cost in $/MW/km for transmission links between zones      | `intercon_in_zones`         | `[zone_source,zone_dest]`
+`cost_intercon_build`  | Build cost in $/MW/km for transmission links between zones                | `intercon_in_zones`         | `[zone_source,zone_dest]`
 `cost_fuel`            | Fuel costs in $/GJ for fuel generator types in different zones            | `fuel_gen_tech_in_zones`    | `[zone,tech]`
 `fuel_heat_rate`       | Emission rate in GJ/MWh for fuel based generators                         | `fuel_gen_tech_in_zones`    | `[zone,tech]`
-`intercon_loss_factor` | Interconnector loss factor (e.g. 0.05 is 5pct)                    | `intercons_in_zones`          | `[zone_source,zone_dest]`
+`intercon_loss_factor` | Interconnector loss factor (e.g. 0.05 is 5pct)                            | `intercons_in_zones`        | `[zone_source,zone_dest]`
 `gen_cap_factor`       | Capacity factor modulating generator output                               | `gen_tech_in_zones` and `t` | `[zone,tech,t]`
 `hyb_cap_factor`       | Capacity factor modulating hybrid generator output                        | `hyb_tech_in_zones` and `t` | `[zone,tech,t]`
 `gen_build_limit`      | Build limits for a type of generator in a given zone                      | `gen_tech_in_zones`         | `[zone,tech]`
 `gen_cap_initial`      | Existing/initial generator capacity for simulation period                 | `gen_tech_in_zones`         | `[zone,tech]`
 `stor_cap_initial`     | Existing/initial storage capacity for simulation period                   | `stor_tech_in_zones`        | `[zone,tech]`
 `hyb_cap_initial`      | Existing/initial hybrid generator capacity for simulation period          | `hyb_tech_in_zones`         | `[zone,tech]`
-`intercon_cap_initial`      | Existing/initial interconnector capacity for simulation period          | `intercons_in_zones`         | `[zone_source,zone_dest]`
+`intercon_cap_initial` | Existing/initial interconnector capacity for simulation period            | `intercons_in_zones`        | `[zone_source,zone_dest]`
 `gen_cap_exo`          | Exogenously built capacity for a type of generator in a given zone        | `gen_tech_in_zones`         | `[zone,tech]`
 `stor_cap_exo`         | Exogenously built capacity for a type of storage in a given zone          | `stor_tech_in_zones`        | `[zone,tech]`
 `hyb_cap_exo`          | Exogenously built capacity for a type of hybrid generator in a given zone | `hyb_tech_in_zones`         | `[zone,tech]`
-`intercon_cap_exo`          | Exogenously built capacity for interconnector across two zones | `intercons_in_zones`         | `[zone_source,zone_dest]`
-
+`intercon_cap_exo`     | Exogenously built capacity for interconnector across two zones            | `intercons_in_zones`        | `[zone_source,zone_dest]`
 `ret_gen_cap_exo`      | Exogenously retired capacity for a type of generator in a given zone      | `retire_gen_tech_in_zones`  | `[zone,tech]`
 `region_net_demand`    | Hourly electricity demand in each region                                  | `regions` and `t`           | `[region,t]`
 
@@ -227,29 +226,29 @@ One example is `gen_cap_new` which looks something like the following:
 
 The following are the variables that are stored in the JSON.
 
-Variable          | Description                                                                                                | Indexed by                   | Indexed as
-:---------------- | :--------------------------------------------------------------------------------------------------------- | :--------------------------- | :---------------------------
-`gen_cap_new`     | New capacity in MW for a generator type in a given zone                                                    | `gen_tech_in_zones`          | `[zone,tech]`
-`gen_cap_op`      | Total operating capacity in MW for a generator type in a given zone                                        | `gen_tech_in_zones`          | `[zone,tech]`
-`stor_cap_new`    | New capacity in MW for a storage type in a given zone                                                      | `stor_tech_in_zones`         | `[zone,tech]`
-`stor_cap_op`     | Total operating capacity in MW for a storage type in a given zone                                          | `stor_tech_in_zones`         | `[zone,tech]`
-`hyb_cap_new`     | New capacity in MW for a hybrid generator type in a given zone                                             | `hyb_tech_in_zones`          | `[zone,tech]`
-`hyb_cap_op`      | Total operating capacity in MW for a hybrid generator type in a given zone                                 | `hyb_tech_in_zones`          | `[zone,tech]`
-`intercon_cap_new`     | New capacity in MW for an interconnector link between two zones                                             | `intercons_in_zones`          | `[zone_source,zone_dest]`
-`intercon_cap_op`      | Total operating capacity in MW for a given interconnector                                 | `intercons_in_zones`          | `[zone_source,zone_dest]`
-`gen_cap_ret`     | Retired capacity in MW of retireable generators in a given zone                                            | `retire_gen_tech_in_zones`   | `[zone,tech]`
-`gen_cap_ret_neg` | Negative retired capacity (numerical stability purposes) in MW of retireable generators in a given zone    | `retire_gen_tech_in_zones`   | `[zone,tech]`
-`gen_cap_exo_neg` | Negative exogenous capacity (numerical stability purposes) in MW of generators in a given zone             | `_gen_tech_in_zones`         | `[zone,tech]`
-`gen_disp`        | Dispatched energy in MWh by a generator type in a given zone and a given dispatch interval                 | `gen_tech_in_zones` and`t`   | `[zone,tech,t]`
-`stor_disp`       | Dispatched energy in MWh by a storage type in a given zone and a given dispatch interval                   | `stor_tech_in_zones` and `t` | `[zone,tech,t]`
-`stor_charge`     | Stored energy in MWh by a storage type in a given zone and a given dispatch interval                       | `stor_tech_in_zones` and `t` | `[zone,tech,t]`
-`stor_level`      | Level of charge in MWh for a storage device type in a given zone and given dispatch interval               | `stor_tech_in_zones` and `t` | `[zone,tech,t]`
-`hyb_disp`        | Dispatched energy in MWh by a hybrid generator type in a given zone and a given dispatch interval          | `hyb_tech_in_zones` and `t`  | `[zone,tech,t]`
-`hyb_charge`      | Stored energy in MWh by a hybrid generator type in a given zone and a given dispatch interval              | `hyb_tech_in_zones` and `t`  | `[zone,tech,t]`
-`hyb_level`       | Level of charge in MWh for a hybrid generator type in a given zone and given dispatch interval             | `hyb_tech_in_zones` and `t`  | `[zone,tech,t]`
-`unserved`        | Amount of energy in MWh that was unserved in a zone at a given dispatch interval                         | `zones` and `t`            | `[zone,t]`
-`surplus`         | Amount of energy in MWh that was in surplus in a zone at a given dispatch interval                       | `zones` and `t`            | `[region,t]`
-`intercon_disp`   | Amount of energy in MWh flowing through an interconnector between two zones at a given dispatch interval | `intercons_in_zones` and `t`   | `[zone_source, zone_dest,t]`
+Variable           | Description                                                                                              | Indexed by                   | Indexed as
+:----------------- | :------------------------------------------------------------------------------------------------------- | :--------------------------- | :---------------------------
+`gen_cap_new`      | New capacity in MW for a generator type in a given zone                                                  | `gen_tech_in_zones`          | `[zone,tech]`
+`gen_cap_op`       | Total operating capacity in MW for a generator type in a given zone                                      | `gen_tech_in_zones`          | `[zone,tech]`
+`stor_cap_new`     | New capacity in MW for a storage type in a given zone                                                    | `stor_tech_in_zones`         | `[zone,tech]`
+`stor_cap_op`      | Total operating capacity in MW for a storage type in a given zone                                        | `stor_tech_in_zones`         | `[zone,tech]`
+`hyb_cap_new`      | New capacity in MW for a hybrid generator type in a given zone                                           | `hyb_tech_in_zones`          | `[zone,tech]`
+`hyb_cap_op`       | Total operating capacity in MW for a hybrid generator type in a given zone                               | `hyb_tech_in_zones`          | `[zone,tech]`
+`intercon_cap_new` | New capacity in MW for an interconnector link between two zones                                          | `intercons_in_zones`         | `[zone_source,zone_dest]`
+`intercon_cap_op`  | Total operating capacity in MW for a given interconnector                                                | `intercons_in_zones`         | `[zone_source,zone_dest]`
+`gen_cap_ret`      | Retired capacity in MW of retireable generators in a given zone                                          | `retire_gen_tech_in_zones`   | `[zone,tech]`
+`gen_cap_ret_neg`  | Negative retired capacity (numerical stability purposes) in MW of retireable generators in a given zone  | `retire_gen_tech_in_zones`   | `[zone,tech]`
+`gen_cap_exo_neg`  | Negative exogenous capacity (numerical stability purposes) in MW of generators in a given zone           | `_gen_tech_in_zones`         | `[zone,tech]`
+`gen_disp`         | Dispatched energy in MWh by a generator type in a given zone and a given dispatch interval               | `gen_tech_in_zones` and`t`   | `[zone,tech,t]`
+`stor_disp`        | Dispatched energy in MWh by a storage type in a given zone and a given dispatch interval                 | `stor_tech_in_zones` and `t` | `[zone,tech,t]`
+`stor_charge`      | Stored energy in MWh by a storage type in a given zone and a given dispatch interval                     | `stor_tech_in_zones` and `t` | `[zone,tech,t]`
+`stor_level`       | Level of charge in MWh for a storage device type in a given zone and given dispatch interval             | `stor_tech_in_zones` and `t` | `[zone,tech,t]`
+`hyb_disp`         | Dispatched energy in MWh by a hybrid generator type in a given zone and a given dispatch interval        | `hyb_tech_in_zones` and `t`  | `[zone,tech,t]`
+`hyb_charge`       | Stored energy in MWh by a hybrid generator type in a given zone and a given dispatch interval            | `hyb_tech_in_zones` and `t`  | `[zone,tech,t]`
+`hyb_level`        | Level of charge in MWh for a hybrid generator type in a given zone and given dispatch interval           | `hyb_tech_in_zones` and `t`  | `[zone,tech,t]`
+`unserved`         | Amount of energy in MWh that was unserved in a zone at a given dispatch interval                         | `zones` and `t`              | `[zone,t]`
+`surplus`          | Amount of energy in MWh that was in surplus in a zone at a given dispatch interval                       | `zones` and `t`              | `[region,t]`
+`intercon_disp`    | Amount of energy in MWh flowing through an interconnector between two zones at a given dispatch interval | `intercons_in_zones` and `t` | `[zone_source, zone_dest,t]`
 
 ## Object Value
 
@@ -276,8 +275,8 @@ One example is `srmc` which looks something like the following:
 
 The following duals are stored in the JSON file.
 
-Variable | Description                                                      | Indexed by        | Indexed as
-:------- | :--------------------------------------------------------------- | :---------------- | :-----------
+Variable | Description                                                    | Indexed by      | Indexed as
+:------- | :------------------------------------------------------------- | :-------------- | :---------
 `srmc`   | Short run marginal cost for each zone and dispatch period zone | `zones` and `t` | `[zone,t]`
 
 ## Metadata
