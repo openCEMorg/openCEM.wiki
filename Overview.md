@@ -20,10 +20,11 @@ openCEM considers a set of generator technologies as displayed below. There are 
 
 Technology                                 | Class     | Fuel | Dispatchable | Renewable | Flexible | Constraints
 :----------------------------------------- | :-------- | :--- | :----------- | :-------- | -------- | ----------------------------------------------------------------
-Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | capacity Factor up to 50%
+Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | Up to 10.6 TWh of yearly generation NEM wide [1](##References)
 Combined Cycle Gas Turbine                 | Generator | Yes  | Yes          | No        | Mid      |
 CCGT with Carbon Capture and Storage (CCS) | Generator | Yes  | Yes          | No        | Mid      |
-Black Coal                                 | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
+Black Coal (existing)                      | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
+Black Coal (new entrant)                   | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change, New entrant costs and specs
 Black Coal with CCS                        | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
 Brown Coal                                 | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change
 Brown Coal with CCS                        | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change
@@ -32,9 +33,15 @@ Solar PV Dual Axis tracking                | Generator | No   | No           | Y
 Solar PV Fixed Tilt                        | Generator | No   | No           | Yes       | Yes      |
 Solar PV Single Axis                       | Generator | No   | No           | Yes       | Yes      | Build limits per NEM planning zone
 Wind (low)                                 | Generator | No   | No           | Yes       | Yes      | Build limits per NEM planning zone
+Concentrating Solar Thermal 3h storage     | Hybrid    | No   | Yes          | Yes       | Yes      | Limited zones where permitted to build
 Concentrating Solar Thermal 6h storage     | Hybrid    | No   | Yes          | Yes       | Yes      | Limited zones where permitted to build
+Concentrating Solar Thermal 12h storage     | Hybrid    | No   | Yes          | Yes       | Yes      | Limited zones where permitted to build
+Pumped Hydro Energy Storage 3h             | Storage   | No   | Yes          | N/A       | Yes      | Limited zones where permitted to build
 Pumped Hydro Energy Storage 6h             | Storage   | No   | Yes          | N/A       | Yes      | Limited zones where permitted to build
+Pumped Hydro Energy Storage 12h             | Storage   | No   | Yes          | N/A       | Yes      | Limited zones where permitted to build
+Battery 1 hour                             | Storage   | No   | Yes          | N/A       | Yes      |
 Battery 2 hour                             | Storage   | No   | Yes          | N/A       | Yes      |
+Battery 3 hour                             | Storage   | No   | Yes          | N/A       | Yes      |
 Reciprocating Engine                       | Generator | Yes  | Yes          | No        | Yes      |
 Wind (high)                                | Generator | No   | No           | Yes       | Yes      | Build limits per NEM planning zone, separate trace to Wind (low)
 Hydro                                      | Generator | No   | Yes          | Yes       | Yes      | Restricted GWh per year to emulate 10 year average behaviour
@@ -122,5 +129,8 @@ openCEM offers the following policy constraints for scenarios:
 - NEM wide minimum generation from dispatchable technologies, including dispatchable storage. Enforced within each region for each hour of simulations.
 
 These constraints either penalise or enforce hard limits that influence capacity and dispatch decisions in simulations. Model decisions seek to find the least total cost of running the system under any combination of specified policies.
+
+## References
+[1] Australian Bioenergy Roadmap, Clean Energy Council of Australia, 2008.
 
 Return to the [home page](Home)
