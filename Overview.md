@@ -20,7 +20,7 @@ openCEM considers a set of generator technologies as displayed below. There are 
 
 Technology                                 | Class     | Fuel | Dispatchable | Renewable | Flexible | Constraints
 :----------------------------------------- | :-------- | :--- | :----------- | :-------- | -------- | ----------------------------------------------------------------
-Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | Up to 10.6 TWh of yearly generation NEM wide [1](##References)
+Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | Up to 10.6 TWh of yearly generation NEM wide [[1]](#references)
 Combined Cycle Gas Turbine                 | Generator | Yes  | Yes          | No        | Mid      |
 CCGT with Carbon Capture and Storage (CCS) | Generator | Yes  | Yes          | No        | Mid      |
 Black Coal (existing)                      | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
