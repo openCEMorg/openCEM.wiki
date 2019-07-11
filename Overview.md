@@ -131,19 +131,25 @@ These constraints either penalise or enforce hard limits that influence capacity
 
 ## Operating Constraints
 ### Transmission constraints
-Electricy transmission between NEM planning regions is modelled using a pipieline or "truck route" model for the topology shown below.
+Electricity transmission between NEM planning regions is modelled using a lineaer pipieline or "truck route" model for the topology shown below.
 ![Transmission topology](img/transmission.svg)
 
-Pipeline transmission constraints ensure that at each dispatch hour, the amouunt of energy transmitted between any two zones is less than the prescribed thermal limits for that link. Transmission capacity expansion decisions can increase the thermal limit on a given link (bidirectionally) at a cost in $/MW/km defined for each link. By
+Pipeline transmission constraints ensure that at each dispatch hour, the amount of energy transmitted between any two zones is less than the prescribed thermal limits for that link. Transmission capacity expansion decisions can increase the thermal limit on a given link (bidirectionally) at a cost in $/MW/km defined for each link. The decision to upgrade a link is made simultaneously with all the other capacity expansion decisions, considering the trade-off between imports/exports of energy and local generation/storage.
 
-All links have separate forward and reverse thermal limits with initial values as described in [[3]], except for new links which start with an initial capacity of zero. All links assume a 2% transmission loss in each direction, except for inter-regional links which also incorporate AEMO proportioning factors on the applicable direction of the link.
-
-Transmission configuration options can be found in the `ZONE_INTERCONS` dictonary contained in the `const` module. For more detailes click [here](https://github.com/openCEMorg/openCEM/blob/master/cemo/const.py#L167)
+All links have separate forward and reverse thermal limits with initial values as described in [[3]], except for new links which start with an initial capacity of zero. All links by default assume a 2% transmission loss in each direction, except for inter-regional links which also incorporate AEMO proportioning factors on the applicable direction of the link.
+Transmission configuration options can be found in the `ZONE_INTERCONS` dictionary contained in the `const` module. For more details click [here](https://github.com/openCEMorg/openCEM/blob/master/cemo/const.py#L167)
 
 ### Operating reserve constraint
+The operating reserve constraint defines a margin of minimum available capacity at each hour for each NEM region. Reserve operating capacity is defined as the sum of:
+- Not dispatched capacity from flexible generators (quick start)
+- Non dispatched but committed capacity from non flexible generators (spinning reserve)
+- Non dispatched capacity from storage and hybrid devices, provided stored energy is available (quick start)
+
+The constraint is enforced at each hour of dispatch, and the reserve operating capacity must be greater or equal than a percentage of region demand for that hour. By default operating reserves are set at 7.5pct of demand.
+
 
 ### Unserved energy constraint
-In addition to unserved energy costs, capacity expansion calculations must ensure that unserved energy in each region does not exced 0.002% of demand.
+In addition to unserved energy costs, capacity expansion calculations must ensure that unserved energy in each region does not exceed 0.002% of demand.
 
 
 
@@ -153,4 +159,6 @@ In addition to unserved energy costs, capacity expansion calculations must ensur
 [2] Australian Bioenergy Roadmap, Clean Energy Council of Australia, 2008.
 
 [3] Modelling Transmission Frameworks Review, Report EPR0019 Roam Consulting, February 2013.
+
+
 Return to the [home page](Home)
