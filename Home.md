@@ -13,4 +13,4 @@ About openCEM                                                    | Installation 
 
 ## Questions or help
 
-Find different means to talk to us in the [Contact us](Contact.md) page.
+Find different means to talk to us in the [Contact us](Contact) page.
