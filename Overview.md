@@ -136,7 +136,7 @@ Electricity transmission between NEM planning regions is modelled using a lineae
 
 Pipeline transmission constraints ensure that at each dispatch hour, the amount of energy transmitted between any two zones is less than the prescribed thermal limits for that link. Transmission capacity expansion decisions can increase the thermal limit on a given link (bidirectionally) at a cost in $/MW/km defined for each link. The decision to upgrade a link is made simultaneously with all the other capacity expansion decisions, considering the trade-off between imports/exports of energy and local generation/storage.
 
-All links have separate forward and reverse thermal limits with initial values as described in [[3]], except for new links which start with an initial capacity of zero. All links by default assume a 2% transmission loss in each direction, except for inter-regional links which also incorporate AEMO proportioning factors on the applicable direction of the link.
+All links have separate forward and reverse thermal limits with initial values as described in [[3]](#references), except for new links which start with an initial capacity of zero. All links by default assume a 2% transmission loss in each direction, except for inter-regional links which also incorporate AEMO proportioning factors on the applicable direction of the link.
 Transmission configuration options can be found in the `ZONE_INTERCONS` dictionary contained in the `const` module. For more details click [here](https://github.com/openCEMorg/openCEM/blob/master/cemo/const.py#L167)
 
 ### Operating reserve constraint
