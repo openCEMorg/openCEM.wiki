@@ -3,51 +3,46 @@
 
 ## Requirements
 
-- A computer with at least 8 GB of RAM (16 GB or more recommended)
+- A computer with at least 16 GB of RAM (32 GB or more recommended)
 - Windows or Linux OS
-- At least 2 GB of storage (hard drive) space available for results.
+- At least 5 GB of storage (hard drive) space available for results.
 - An active internet connection for the duration of the run
-- Database configuration
 
+## openCEM
+To obtain a copy of openCEM you have to either download this repository or clone it using git (may require installing git separately).
+To clone with git type the following on a command promtp
+
+```bash
+> git clone https://github.com/openCEMorg/openCEM.git
+```
 
 ## Python 3 dependencies
 
-openCEM runs on Python 3, refer to your OS on how to install it in your computer. In addition you will need the following Python packages:
+openCEM runs on Python 3 (64 bit), refer to your OS on how to install it in your computer. In addition you will need to install a series dependencies used in openCEM. To install Python 3 dependencies type the following on a command prompt from the directory where your copy of openCEM resides.
 
-- NumPy
-- SciPy
-- pandas
-- pymysql
-- si_prefix
-- pytest
-- matplotlib
-- Pyomo (version 5.6.1 or later)
+```bash
+> pip install -r requirements.txt
+```
 
-All these packages can be installed using the `pip` command which is bundled as standard with Python 3. Alternative, users that prefer Anaconda (a Python 3 bundle for scientific computing) can find all these dependencies in either the standard channels or `conda-forge`.
+If openCEM dependencies conflict with dependencies for other projects installed in your machine, consider putting openCEM in a `virtualenv` environment.
 
 ## Solver
 
 Thanks to Pyomo, openCEM supports a range of open source and commercial solvers. By default, openCEM uses the COIN-OR Cbc solver. Visit <https://projects.coin-or.org/Cbc> to obtain a copy of Cbc.
 
-Note: [Click here](https://www.coin-or.org/download/binary/OptimizationSuite/COIN-OR-1.7.4-win32-msvc9.exe) to download the recommended windows installer
+The recommended source for CBC is the [`coincbc` package](https://anaconda.org/conda-forge/coincbc) from Anaconda Cloud, which supports fairly recent binaries for Linux and OS-X.
 
-Note 2: Users experiencing issues with the windows installer can replace the file `cbc.exe` in their systems with that found in [this binary](https://bintray.com/coin-or/download/download_file?file_path=Cbc-2.9-win32-msvc14.zip)
-
-Note 3: Anaconda binaries exist for Linux and macOS via the `conda-forge` project `coincbc`
+For Windows users, the recommended source is one of the binaries in the [Bintray page for Cbc](https://bintray.com/coin-or/download/Cbc). Depending on your version of Windows, you may need to choose between the MSVC9, MSVC14 and MSVC15 versions of the binary and place the files `clp.exe` and `cbc.exe` in a folder that is listed (or added) in the `PATH` variable for the system.
 
 Other solvers supported by openCEM:
 
-- cbc (open source, no binary constraints)
+- COIN-OR clp (open source, no binary constraints)
 - Gurobi (commercial)
 - CPLEX (commercial)
+- GLPK (Open source, only small model instances)
 
-## openCEM
-To obtain a copy of openCEM you have to either download this repository or clone it using git. Clone openCEM from this repository
+Consult the Pyomo documentation for other supported solvers that work with large scale linear programs.
 
-```bash
-git clone https://github.com/openCEMorg/openCEM.git
-```
-Note: Pip package for openCEM coming soon.
 
 
 ## Test your Installation
