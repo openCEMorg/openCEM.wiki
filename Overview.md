@@ -12,7 +12,7 @@ A cost minimisation search is performed sequentially for a number of future year
 
 Energy can flow without restriction between all the zones in a region but notional interconnectors of fixed capacity (marked red in the figure) limit the amount of energy transmitted between regions.
 
-By default, openCEM uses AEMO Integrated System Plan (ISP) 2018 data for technology and fuel costs, build limits, existing generation, electricity demand traces and renewable energy resource traces (i.e. wind and solar). Additional data sources or assumptions are noted in each simulated scenario. Users are able to input data from other sources as well.
+By default, openCEM uses AEMO Integrated System Plan (ISP) 2018 data for technology and fuel costs, build limits, existing generation, electricity demand traces and renewable energy resource traces (i.e. wind and solar). For CST, openCEM by default uses "collector" only traces that estimate thermal output performance from a collector field [[1]]. With collector only traces, CST plants in openCEM can be configured to feature different storage sizes.
 
 ## Technologies
 
@@ -20,7 +20,7 @@ openCEM considers a set of generator technologies as displayed below. There are 
 
 Technology                                 | Class     | Fuel | Dispatchable | Renewable | Flexible | Constraints
 :----------------------------------------- | :-------- | :--- | :----------- | :-------- | -------- | ----------------------------------------------------------------
-Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | Up to 10.6 TWh of yearly generation NEM wide [[1]](#references)
+Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | Up to 10.6 TWh of yearly generation NEM wide [[2]](#references)
 Combined Cycle Gas Turbine                 | Generator | Yes  | Yes          | No        | Mid      |
 CCGT with Carbon Capture and Storage (CCS) | Generator | Yes  | Yes          | No        | Mid      |
 Black Coal (existing)                      | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
@@ -126,11 +126,31 @@ openCEM offers the following policy constraints for scenarios:
 - Region wide renewable energy targets as a minimum ratio of total generation per region per year.
 - NEM wide maximum emissions, specified in MT per year.
 - NEM wide emission costs, specified in $/kg
-- NEM wide minimum generation from dispatchable technologies, including dispatchable storage. Enforced within each region for each hour of simulations.
 
 These constraints either penalise or enforce hard limits that influence capacity and dispatch decisions in simulations. Model decisions seek to find the least total cost of running the system under any combination of specified policies.
 
-## References
-[1] Australian Bioenergy Roadmap, Clean Energy Council of Australia, 2008.
+## Operating Constraints
+### Transmission constraints
+Electricy transmission between NEM planning regions is modelled using a pipieline or "truck route" model for the topology shown below.
+![Transmission topology](img/transmission.svg)
 
+Pipeline transmission constraints ensure that at each dispatch hour, the amouunt of energy transmitted between any two zones is less than the prescribed thermal limits for that link. Transmission capacity expansion decisions can increase the thermal limit on a given link (bidirectionally) at a cost in $/MW/km defined for each link. By
+
+All links have separate forward and reverse thermal limits with initial values as described in [[3]], except for new links which start with an initial capacity of zero. All links assume a 2% transmission loss in each direction, except for inter-regional links which also incorporate AEMO proportioning factors on the applicable direction of the link.
+
+Transmission configuration options can be found in the `ZONE_INTERCONS` dictonary contained in the `const` module. For more detailes click [here](https://github.com/openCEMorg/openCEM/blob/master/cemo/const.py#L167)
+
+### Operating reserve constraint
+
+### Unserved energy constraint
+In addition to unserved energy costs, capacity expansion calculations must ensure that unserved energy in each region does not exced 0.002% of demand.
+
+
+
+## References
+[1] Australian Concentrating Solar Thermal Industry Roadmap, Appendix 1 Concentrating Solar Thermal Technology Status, August 2018, ITP Thermal Pty, Limited
+
+[2] Australian Bioenergy Roadmap, Clean Energy Council of Australia, 2008.
+
+[3] Modelling Transmission Frameworks Review, Report EPR0019 Roam Consulting, February 2013.
 Return to the [home page](Home)
