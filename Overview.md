@@ -12,7 +12,7 @@ A cost minimisation search is performed sequentially for a number of future year
 
 Energy can flow without restriction between all the zones in a region but notional interconnectors of fixed capacity (marked red in the figure) limit the amount of energy transmitted between regions.
 
-By default, openCEM uses AEMO Integrated System Plan (ISP) 2018 data for technology and fuel costs, build limits, existing generation, electricity demand traces and renewable energy resource traces (i.e. wind and solar). For CST, openCEM by default uses "collector" only traces that estimate thermal output performance from a collector field [[1]]. With collector only traces, CST plants in openCEM can be configured to feature different storage sizes.
+By default, openCEM uses AEMO Integrated System Plan (ISP) 2018 data for technology and fuel costs, build limits, existing generation, electricity demand traces and renewable energy resource traces (i.e. wind and solar). For CST, openCEM by default uses "collector" only traces that estimate thermal output performance from a collector field [[1]](#references). With collector only traces, CST plants in openCEM can be configured to feature different storage sizes.
 
 ## Technologies
 
