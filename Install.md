@@ -13,7 +13,7 @@ To obtain a copy of openCEM you have to either download this repository or clone
 To clone with git type the following on a command promtp
 
 ```bash
-> git clone https://github.com/openCEMorg/openCEM.git
+git clone https://github.com/openCEMorg/openCEM.git
 ```
 
 ## Python 3 dependencies
@@ -21,7 +21,7 @@ To clone with git type the following on a command promtp
 openCEM runs on Python 3 (64 bit), refer to your OS on how to install it in your computer. In addition you will need to install a series dependencies used in openCEM. To install Python 3 dependencies type the following on a command prompt from the directory where your copy of openCEM resides.
 
 ```bash
-> pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 If openCEM dependencies conflict with dependencies for other projects installed in your machine, consider putting openCEM in a `virtualenv` environment.
@@ -47,10 +47,11 @@ Consult the Pyomo documentation for other supported solvers that work with large
 
 ## Test your Installation
 
-In a python console run the command `pytest` from the openCEM installation directory. If all tests execute correctly and pass, your machine is ready to run openCEM. Here is an example of a successful test message:
+In a python console run the command `pytest` from the openCEM installation directory. It runs a small example and verifies against a known solution as well as testing the generation of auxiliary files.
+If all tests execute correctly and pass, your machine is ready to run openCEM. Here is an example of a successful test message:
 
 ```sh
-~/opencem $ pytest
+pytest
 ................................................................   [100%]
 64 passed in 7.38 seconds
 ```
@@ -58,7 +59,7 @@ In a python console run the command `pytest` from the openCEM installation direc
 If the suite is to be run with a solver different than the default, this must be passed as an option to pytest. For example, using GLPK:
 
 ```sh
-~/opencem $ pytest --solver=glpk
+pytest --solver=glpk
 ................................................................   [100%]
 64 passed in 7.38 seconds
 ```
