@@ -1,37 +1,53 @@
 # openCEM JSON output
 
-A JSON record for the results of an openCEM scenario is an object with a field for each year of simulation and one field with meta data. Each year field contains the following four fields:
+A record for the results of an openCEM scenario is a file with a record object containing metadata for the simulation in the first line and object with fields for each year of simulation in subsequent lines.
+
+An instance should have this structure:
+
+```python
+{    "meta":  {        '''metadata as outlined below'''    }'\n'
+{    "year1":  { "sets": { '''set data as outlined below''' },
+                 "params": {'''parameter data as outlined below''' },
+                 "vars": { '''variable data as outlined below''' },
+                 "duals": { '''dual data as outlined below''' },
+        "objective_value": XXXXX  '''calculated total cost''' }'\n'
+{    "year2":  { "sets": { '''set data as outlined below''' },
+                 "params": { '''parameter data as outlined below''' },
+                 "vars": { '''variable data as outlined below''' },
+                 "duals": { '''dual data as outlined below''' },
+        "objective_value": XXXXX  '''calculated total cost''' }'\n'
+...
+```
+
+# Metadata
+
+The `meta` field contains information of each simulation as a whole, including configuration options that are not reflected in the yearly data. Currently `meta` is an array with the following fields:
+
+- `Name`: A short name for the simulated case
+- `Years`: A list of calendar years on which to run the simulation (as configured in the scenario)
+- `Template`: A Pyomo data command file structuring queries to the CEMO database to obtain data for a scenario
+- `Clustering`: A boolean indicating whether clustering (time slicing) has been employed in the simulations
+- `Cluster number`: The number of time slices used in the clustering algorithm (N/A if no clustering used)
+- `Solver`: The name of the LP solver used to compute capacity and dispatch
+- `Discount rate`: Discount rate used to compute the fixed cost rate for capital investments
+- `Emission cost`: The cost in $/kg applied to emissions
+- `Description`: A text description of the case with general notes
+- `NEM wide RET as Ratio`: Array containing user defined RET policy for the entire NEM as ratio
+- `NEM wide RET as GWh`: Array containing user defined RET policy for the entire NEM in GWh
+- `Regional based RET`: Array containing user defined RET policy for each region in the NEM as ratio
+- `System emission limit`: Array containing user defined Emission limits in gigatonnes
+- `Custom costs`: User defined overriding costs
+- `Exogenous capacity decisions`: User defined building and retirement decisions
+
+# Year data
+Each year field contains the following four fields:
 
 - `sets`
 - `params`
 - `vars`
 - `object_value`
 
-An instance should have this structure:
 
-```python
-{
-    "meta":  {
-        # metadata as outlined below
-    },
-    "year1":  {
-
-        "sets": {
-            # set data as outlined below
-        },
-        "params": {
-            # parameter data as outlined below
-        },
-        "vars": {
-            # variable data as outlined below
-        },
-        "duals": {
-            # dual data as outlined below
-        }
-        "objective_value": XXXXX  # calculated total cost
-    },
-}
-```
 
 ## Sets
 
@@ -279,25 +295,7 @@ Variable | Description                                                    | Inde
 :------- | :------------------------------------------------------------- | :-------------- | :---------
 `srmc`   | Short run marginal cost for each zone and dispatch period zone | `zones` and `t` | `[zone,t]`
 
-## Metadata
 
-The `meta` field contains information of each simulation as a whole, including configuration options that are not reflected in the yearly data. Currently `meta` is an array with the following fields:
-
-- `Name`: A short name for the simulated case
-- `Years`: A list of calendar years on which to run the simulation (as configured in the scenario)
-- `Template`: A Pyomo data command file structuring queries to the CEMO database to obtain data for a scenario
-- `Clustering`: A boolean indicating whether clustering (time slicing) has been employed in the simulations
-- `Cluster number`: The number of time slices used in the clustering algorithm (N/A if no clustering used)
-- `Solver`: The name of the LP solver used to compute capacity and dispatch
-- `Discount rate`: Discount rate used to compute the fixed cost rate for capital investments
-- `Emission cost`: The cost in $/kg applied to emissions
-- `Description`: A text description of the case with general notes
-- `NEM wide RET as Ratio`: Array containing user defined RET policy for the entire NEM as ratio
-- `NEM wide RET as GWh`: Array containing user defined RET policy for the entire NEM in GWh
-- `Regional based RET`: Array containing user defined RET policy for each region in the NEM as ratio
-- `System emission limit`: Array containing user defined Emission limits in gigatonnes
-- `Custom costs`: User defined overriding costs
-- `Exogenous capacity decisions`: User defined building and retirement decisions
 
 ## Appendix: Core sets
 
