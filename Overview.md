@@ -22,12 +22,12 @@ Technology                                 | Class     | Fuel | Dispatchable | R
 :----------------------------------------- | :-------- | :--- | :----------- | :-------- | -------- | ----------------------------------------------------------------
 Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | Up to 10.6 TWh of yearly generation NEM wide [[2]](#references)
 Combined Cycle Gas Turbine                 | Generator | Yes  | Yes          | No        | Mid      |
-CCGT with Carbon Capture and Storage (CCS) | Generator | Yes  | Yes          | No        | Mid      |
+CCGT with Carbon Capture and Storage (CCS) | Generator | Yes  | Yes          | No        | Mid      | (No emissions data *)
 Black Coal (existing)                      | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
 Black Coal (new entrant)                   | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change, New entrant costs and specs
-Black Coal with CCS                        | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
+Black Coal with CCS                        | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change, (No emissions data *)
 Brown Coal                                 | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change
-Brown Coal with CCS                        | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change
+Brown Coal with CCS                        | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change, (No emissions data *)
 Open Cycle Gas Turbine                     | Generator | Yes  | Yes          | No        | Yes      |
 Solar PV Dual Axis tracking                | Generator | No   | No           | Yes       | Yes      |
 Solar PV Fixed Tilt                        | Generator | No   | No           | Yes       | Yes      |
@@ -46,6 +46,8 @@ Reciprocating Engine                       | Generator | Yes  | Yes          | N
 Wind (high)                                | Generator | No   | No           | Yes       | Yes      | Build limits per NEM planning zone, separate trace to Wind (low)
 Hydro                                      | Generator | No   | Yes          | Yes       | Yes      | Restricted GWh per year to emulate 10 year average behaviour
 Gas thermal                                | Generator | Yes  | Yes          | No        | Low      | Moderate Penalty on change of operating point
+
+<sub><sup>*CCS variants not in use because of incomplete/inaccurate NTNDP data at the time of release </sup></sub>
 
 ### Generators
 
