@@ -4,7 +4,7 @@
 ## Requirements
 
 - A computer with at least 16 GB of RAM (32 GB or more recommended)
-- Windows or Linux OS
+- Windows, MacOS or Linux OS
 - At least 5 GB of storage (hard drive) space available for results.
 - An active internet connection for the duration of the run
 
@@ -16,9 +16,12 @@ To clone with git type the following on a command promtp
 git clone https://github.com/openCEMorg/openCEM.git
 ```
 
-## Python 3 dependencies
+## Python based installation
 
-openCEM runs on Python 3 (64 bit), refer to your OS on how to install it in your computer. In addition you will need to install a series dependencies used in openCEM. To install Python 3 dependencies type the following on a command prompt from the directory where your copy of openCEM resides.
+openCEM runs on Python 3 (64 bit), refer to your OS on how to install it in your computer.
+
+### Dependencies
+In addition you will need to install a series dependencies used in openCEM. To install Python 3 dependencies type the following on a command prompt from the directory where your copy of openCEM resides.
 
 ```bash
 pip install -r requirements.txt
@@ -26,11 +29,11 @@ pip install -r requirements.txt
 
 If openCEM dependencies conflict with dependencies for other projects installed in your machine, consider putting openCEM in a `virtualenv` environment.
 
-## Solver
+### Solver
 
 Thanks to Pyomo, openCEM supports a range of open source and commercial solvers. By default, openCEM uses the COIN-OR Cbc solver. Visit the [Cbc project page](https://github.com/coin-or/Cbc) for more information.
 
-The recommended source for CBC is the [`coincbc` package](https://anaconda.org/conda-forge/coincbc) from Anaconda Cloud, which supports fairly recent binaries for Linux and OS-X.
+The recommended source for CBC is the [`coincbc` package](https://anaconda.org/conda-forge/coincbc) from Anaconda Cloud, which supports fairly recent binaries for Linux and MacOS.
 
 For Windows users, the recommended source is one of the binaries in the [Bintray page for Cbc](https://bintray.com/coin-or/download/Cbc). Depending on your version of Windows, you may need to choose between the MSVC9, MSVC14 and MSVC15 versions of the binary and place the files `clp.exe` and `cbc.exe` in a folder that is listed (or added) in the `PATH` variable for the system.
 
@@ -43,6 +46,16 @@ Other solvers supported by openCEM:
 
 Consult the Pyomo documentation for other supported solvers that work with large scale linear programs.
 
+## Conda installation on MacOS and Linux
+For a Conda based installation (e.g. Anaconda, MiniConda), the `environment.yml` provided that installs all openCEM dependencies (including the CBC solver) in an environment called `opencem`. To install type:
+
+```bash
+conda env create -f environment.yml
+```
+Activate the environment with:
+```bash
+conda activate opencem
+```
 
 
 ## Test your Installation
