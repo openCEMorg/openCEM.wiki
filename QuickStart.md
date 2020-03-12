@@ -87,7 +87,7 @@ _NOTE_: As new data sets become available, new templates will be published for u
 
 **For advanced users only. Modify with care**. The `custom_costs` field allows users to specify a csv file with overriding values for specific input costs. Values must be specified for each year in the simulation and for the specific cost category, zone and technology. The csv file must contain information in columns as:
 
-```
+```csv
 name, zone, tech, value, 2025, 2030, 2035, 2040, 2045
 cost_fuel, 13, 1, 1.3, 1.31, 1.31, 1.32, 1.33
 cost_gen_build, 12, 4, ,3361.12,3320.1,
@@ -106,7 +106,7 @@ Note 3 : FOM and VOM costs are defined per technology only and thus apply to all
 
 ### `exogenous_capacity`
 
-**For advanced users only. Modify with care**. The `exogenous_capacity` field allows users to specify a csv file with exogenous builds and retirement decisions. Decisions need to be declared once, specifying year, zone, technology and capacity. Note that the commissioning year does not need to match simulation years, and the build is performed in the next simulated year after the commissioning year specified in the file. The csv file must contain information in columns as:
+**For advanced users only. Modify with care**. The `exogenous_capacity` field allows users to specify a csv file with exogenous builds and retirement decisions. Decisions need to be declared once, specifying year, zone, technology and capacity. Note that the commissioning year does not need to match simulation years, and the build becomes operational in the next simulated year after the commissioning year specified in the file. The csv file must contain information in columns as:
 
 ```
 year, name, zone, tech, value
@@ -118,7 +118,7 @@ year, name, zone, tech, value
 
 Note: Exogenous build/retirement instructions will be obeyed to the build limits specified in the model. E.g. if 500 MW are prescribed, but the gap between existing and maximum capacity for a zone/technology is 210 MW, only 210 MW will be built, and retirement of more than existing capacity will result in zero capacity.
 
-<h3 id="exo_trans"> `exogenous_transmission` </h3>
+### `exogenous_transmission`
 
 **For advanced users only. Modify with care**. The `exogenous_transmission` field allows users to specify a csv file with exogenous transmission upgrade between two linked zones. Decisions need to be declared **for each flow direction**, specifying year, source zone, destination zone and capacity. Commissioning year does not need to match simulation years, and the upgrade becomes operational in the next simulated year after the commissioning year specified in the file. The csv file must contain information in columns as:
 
