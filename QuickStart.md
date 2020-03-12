@@ -68,13 +68,13 @@ The field `emitlimit` specifies a NEM wide emission limits in megatonnes (MT) pe
 The field `cost_emit` specifies a cost penalty for emissions in dollars per kg of total emissions per year of simulation.  If the field is commented or omitted, no cost is attributed to emissions in simulations.
 
 ### `manual_intercon_build`
-The field `manual_intercon_build` specifies for each year to disable openCEM automatic interconnector expansion decisions. If automatic decisions are disabled, no interconnector upgrades are performed for that year, unless they have been exogenously prescribed. See [exogenous_transmission](#exogenous_transmission) for details.
+The field `manual_intercon_build` specifies for each year to disable openCEM automatic interconnector expansion decisions. For example:
 
 ```
-manual_intercon_build = [true, true, false, false, false]
+manual_intercon_build = [true, true, false, false]
 ```
-If this field is commented or omitted, openCEM by default automatically computes transmission link upgrades that reduce the system cost.
-
+If automatic decisions are disabled, no interconnector upgrades are performed for that year, unless they have been exogenously prescribed. See [exogenous_transmission](#exogenous_transmission) for details.
+If this field is commented or omitted, openCEM by default automatically computes transmission link upgrades that reduce the system cost, which is equivalent to setting `false` for every year.
 
 
 ### `Template`

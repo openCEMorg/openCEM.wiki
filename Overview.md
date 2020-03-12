@@ -22,12 +22,12 @@ Technology                                 | Class     | Fuel | Dispatchable | R
 :----------------------------------------- | :-------- | :--- | :----------- | :-------- | -------- | ----------------------------------------------------------------
 Biomass                                    | Generator | Yes  | Yes          | Yes       | Yes      | Up to 10.6 TWh of yearly generation NEM wide [[2]](#references)
 Combined Cycle Gas Turbine                 | Generator | Yes  | Yes          | No        | Mid      |
-CCGT with Carbon Capture and Storage (CCS) | Generator | Yes  | Yes          | No        | Mid      | (No emissions data *)
+CCGT with Carbon Capture and Storage (CCS) | Generator | Yes  | Yes          | No        | Mid      | (No emissions data \*])
 Black Coal (existing)                      | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change
 Black Coal (new entrant)                   | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change, New entrant costs and specs
-Black Coal with CCS                        | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change, (No emissions data *)
+Black Coal with CCS                        | Generator | Yes  | Yes          | No        | Low      | Moderate penalty on operating point change, (No emissions data \*)
 Brown Coal                                 | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change
-Brown Coal with CCS                        | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change, (No emissions data *)
+Brown Coal with CCS                        | Generator | Yes  | Yes          | No        | Lowest   | Steep penalty on operating point change, (No emissions data \*)
 Open Cycle Gas Turbine                     | Generator | Yes  | Yes          | No        | Yes      |
 Solar PV Dual Axis tracking                | Generator | No   | No           | Yes       | Yes      |
 Solar PV Fixed Tilt                        | Generator | No   | No           | Yes       | Yes      |
@@ -47,7 +47,7 @@ Wind (high)                                | Generator | No   | No           | Y
 Hydro                                      | Generator | No   | Yes          | Yes       | Yes      | Restricted GWh per year to emulate 10 year average behaviour
 Gas thermal                                | Generator | Yes  | Yes          | No        | Low      | Moderate Penalty on change of operating point
 
-<sub><sup>*CCS variants not in use because of incomplete/inaccurate NTNDP data at the time of release </sup></sub>
+<sub><sup>\* CCS variants not in use because of incomplete/inaccurate NTNDP data at the time of release </sup></sub>
 
 ### Generators
 
@@ -133,7 +133,7 @@ These constraints either penalise or enforce hard limits that influence capacity
 
 ## Operating Constraints
 ### Transmission constraints
-Electricity transmission between NEM planning regions is modelled using a lineaer pipieline or "truck route" model for the topology shown below.
+Electricity transmission between NEM planning regions is modelled using a linear pipieline or "truck route" model for the topology shown below.
 ![Transmission topology](img/transmission.svg)
 
 Pipeline transmission constraints ensure that at each dispatch hour, the amount of energy transmitted between any two zones is less than the prescribed thermal limits for that link. Transmission capacity expansion decisions can increase the thermal limit on a given link (bidirectionally) at a cost in $/MW/km defined for each link. The decision to upgrade a link is made simultaneously with all the other capacity expansion decisions, considering the trade-off between imports/exports of energy and local generation/storage.
