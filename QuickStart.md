@@ -1,22 +1,27 @@
 # Quick start guide
 
-openCEM simulates scenarios based on a set of parameters specified in a configuration file. The file `Sample.cfg` as as a template for users to create a variety of scenarios.
+openCEM simulates scenarios based on a set of parameters specified in a configuration file.
+Consult [openCEM examples](https://github.com/openCEMorg/openCEM_examples) for examples. For example, to run the base case scenario, copy all the files in the folder `scenario01` into the openCEM directory.
 
-To run the sample, type the following command on a command console
+To run the scenario, type the following command on a command console
 
 ```sh
-$ ./msolve.py Sample.cfg
+$ ./msolve.py scenario01.cfg
 ```
 
-Note: Solvers other than the default must be specified by passing the `--solver` option.
+Note: Solvers other than the default must be specified by passing the `--solver` option. For example:
+
+```sh
+$ ./msolve.py scenario01.cfg --solver=gurobi
+```
 
 openCEM will process the configuration file and run a simulation. At the end of each simulated year it will print a summary of capacity and dispatch decisions for that period. When finished, openCEM it will save the entire set of results in a JSON file.
 
 ## Configuration files
 
-The file `Sample.cfg` can be copied and edited to manage multiple scenario configurations of openCEM. The following explains the purpose of each field in the configuration file. Configuration files use the Python [`configparse`](https://docs.python.org/3/library/configparser.html#supported-ini-file-structure) module to import parameters to simulations, which requires
+Scenario files like `scenario01.cfg` can be copied and edited to manage multiple scenario configurations of openCEM. The following explains the purpose of each field in the configuration file. Configuration files use the Python [`configparse`](https://docs.python.org/3/library/configparser.html#supported-ini-file-structure) module to import parameters to simulations.
 
-_NOTE_: Results will be written in JSON format using the name of the configuration file as its prefix, e.g. for `Sample.cfg` the output file will be called `Sample.json`.
+_NOTE_: Results will be written in JSON format using the name of the configuration file as its prefix, e.g. for `scenario01.cfg` the output file will be called `scenario01.json`.
 
 ### `Name`
 
@@ -24,11 +29,15 @@ The field `Name` gives each simulation a descriptive name, which is used as an i
 
 ### `Years`
 
-The field `Years` specifies which calendar years on which evaluate capacity and expansion decisions. openCEM will reject any numbers below 2018 and above 2050 due to the absence of data for those years. openCEM will simulate capacity expansions for each of the years declared in the simulation in chronological order. The `Sample.cfg` file suggests 5 year intervals, as a trade-off between resolution against computing time and saved data (about 200 MB per simulated year).
+The field `Years` specifies which calendar years on which evaluate capacity and expansion decisions.
+openCEM will reject any numbers below 2018 and above 2050 due to the absence of data for those years.
+openCEM will simulate capacity expansions for each of the years declared in the simulation in chronological order.
+The `Sample.cfg` file suggests 5 year intervals, as a trade-off between resolution against computing time and saved data (about 400 MB per simulated year).
 
 ### `discountrate`
 
-The field `discountrate` specifies a discount rate for annualised capital cost calculations. Annual capital technology costs are calculated using a fixed charge rate, with lifetimes defined per technology built. This field must be specified.
+The field `discountrate` specifies a discount rate for annualised capital cost calculations.
+Annual capital technology costs are calculated using a fixed charge rate, with lifetimes defined per technology built. This field must be specified.
 
 ### `nem_ret_gwh`
 
@@ -61,6 +70,8 @@ The field `cost_emit` specifies a cost penalty for emissions in dollars per kg o
 ### `Template`
 
 **For advanced users only. Do not modify**. The `Template` field specifies the scope of the simulation and the sources of data used. The template `ISPNeutral.dat` configures the model to take technology costs, fuel costs and demand projections from the AEMO ISP data and from the NTNDP data for legacy technologies.
+
+_NOTE_: As new data sets become available, new templates will be published for use.
 
 ### `custom_costs`
 
