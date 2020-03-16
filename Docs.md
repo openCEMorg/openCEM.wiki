@@ -12,4 +12,7 @@ openCEM is a capacity expansion model of the National Electricity Market in Aust
 Successful openCEM runs are saved into the serialised JSON format. Output files contain all the information used in the simulation as well as all the capacity and dispatch decisions  parameters to
 [JSON data description](jsonify) for a technical description of the results file produced by openCEM after computing a scenario.
 
+## Clustering of input data
+openCEM capacity expansion calculations use a reduced number of time periods to speed up computations. The [Clustering](Clustering) page contains a high level description of the techniques used to compute capacity expansion with reduced computation.
+
 Return to the [home page](Home).
