@@ -66,7 +66,7 @@ The field `emitlimit` specifies a NEM wide emission limits in megatonnes (MT) pe
 ### `cost_emit`
 
 The field `cost_emit` specifies a cost penalty for emissions in dollars per kg of total emissions per year of simulation.  If the field is commented or omitted, no cost is attributed to emissions in simulations.
-<!---
+
 ### `manual_intercon_build`
 The field `manual_intercon_build` specifies for each year to disable openCEM automatic interconnector expansion decisions. For example:
 
@@ -75,7 +75,6 @@ manual_intercon_build = [true, true, false, false]
 ```
 If automatic decisions are disabled, no interconnector upgrades are performed for that year, unless they have been exogenously prescribed. See [exogenous_transmission](#exogenous_transmission) for details.
 If this field is commented or omitted, openCEM by default automatically computes transmission link upgrades that reduce the system cost, which is equivalent to setting `false` for every year.
---->
 
 ### `Template`
 
@@ -117,7 +116,7 @@ year, name, zone, tech, value
 ```
 
 Note: Exogenous build/retirement instructions will be obeyed to the build limits specified in the model. E.g. if 500 MW are prescribed, but the gap between existing and maximum capacity for a zone/technology is 210 MW, only 210 MW will be built, and retirement of more than existing capacity will result in zero capacity.
-<!---
+
 ### `exogenous_transmission`
 
 **For advanced users only. Modify with care**. The `exogenous_transmission` field allows users to specify a csv file with exogenous transmission upgrade between two linked zones. Decisions need to be declared **for each flow direction**, specifying year, source zone, destination zone and capacity. Commissioning year does not need to match simulation years, and the upgrade becomes operational in the next simulated year after the commissioning year specified in the file. The csv file must contain information in columns as:
@@ -133,7 +132,7 @@ year, name, zone_source, zone_dest, value
 Note: Exogenous build limits must be specified in both directions because the model allows for upgrades that have assymetric forward and reverse direction limits.
 
 Note 2: Transmission upgrade instructions between two zones not linked by the [openCEM network topology](https://github.com/openCEMorg/openCEM/wiki/Overview#transmission-constraints) will be ignored.
---->
+
 ### `cluster`
 
 **For advanced users only. Modify with extreme care**. The field `cluster` enables/disables time slicing dispatch data for a capacity expansion calculation using a combination of reduced dispatch periods. Demand data for each simulated is split into week periods (Mon-Sun 168 hours) and grouped using hierarchical clustering. Capacity calculations are done using a stochastic program (Pyomo PySP).
