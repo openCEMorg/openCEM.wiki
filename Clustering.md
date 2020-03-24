@@ -6,19 +6,21 @@ Seven day periods allow for the modelling of the inter-day interaction between i
 openCEM select dispatch periods based on an aggregate classification of demand data (clustering) and the explicit inclusion of a peak load period and a "dark doldrum period". The aim of this selection is to include a range of demand and resource conditions that represent the demand and resource conditions for a given year.
 
 ## Demand data classification (clustering)
-openCEM splits the operational data in each simulated year into 7-day/168-hour dispatch periods and concatenates the demand in NSW, QLD, SA, TAS and VIC into "individuals" of 840 "features". openCEM uses hierarchical clustering to group together individuals who are relatively similar to each other into clusters. The figure below shows an example of all the individuals in a cluster that accounts for 48% of demand weeks in 2020 (ISP 2018 Neutral data).
+openCEM splits the operational demand data in each simulated year into 7-day/168-hour dispatch periods and concatenates the demand in NSW, QLD, SA, TAS and VIC into "individuals" of 840 "features". openCEM uses hierarchical clustering to group together individuals who are relatively similar to each other into clusters. The figure below shows an example of all the individuals in a cluster that accounts for 48% of demand weeks in 2020 (ISP 2018 Neutral data).
 
 ![Clustering](img/cluster.svg)
 
-The number of clusters in openCEM is configurable, but by default is 6 to strike a compromise between diversity of representative dispatch periods and computational burden. For each cluster, the average is computed and the closest individual to the cluster average is selected as a representative dispatch period. In clusters with a single individual, the average and the selected individual are one and the same.
+The number of clusters in openCEM is configurable, but by default is 6 to strike a compromise between diversity of representative dispatch periods and computational burden. For each cluster, the average of each feature is computed and the closest (euclidean distance) individual to the cluster average is selected as a representative dispatch period. In clusters with a single individual, the average and the selected individual are one and the same.
 
-Only the starting date for each representative dispatch period is returned to openCEM for capacity expansion calculations, the  
+Only the starting date for each representative dispatch period is returned to openCEM for capacity expansion calculations, cluster individuals are not used in simulations.
 
-## Peak week index
-The peak week is inserted
+## Peak week and peak week index
+Demand data classification typically identifies periods of high demand as single individual clusters, however it may not cover the period of greatest demand across the system in a single demand period
+![PeakWeek](img/peakweek.svg)
 
 ## Dark doldrum index
 The dark doldrum week is inserted
+![Doldrum](img/doldrum.svg)
 
 ## Stochastic optimisation under representative weeks
 PyPS is used to compute the capacity that satisfies all weeks at the same time in their weighted averages.
