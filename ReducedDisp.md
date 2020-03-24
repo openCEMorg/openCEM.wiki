@@ -15,7 +15,8 @@ The number of clusters in openCEM is configurable, but by default is 6 to strike
 Only the starting date for each representative dispatch period is returned to openCEM for capacity expansion calculations, cluster individuals are not used in simulations.
 
 ## Peak week and peak week index
-Demand data classification typically identifies periods of high demand as single individual clusters, however it may not cover the period of greatest demand across the system in a single demand period
+Demand data classification typically identifies periods of high demand as single individual clusters, however it may not cover the period of greatest demand across the system in a single demand period. This may lead to an underestimation of capacity needed to maintain reliability during an extended period of high demand.
+
 ![PeakWeek](img/peakweek.svg)
 
 ## Dark doldrum index
