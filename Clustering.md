@@ -1,23 +1,26 @@
-# Clustering of data
-openCEM capacity expansion calculations (i.e. new generators, storage, hybrid and interconnectors) are performed simultaneously with dispatch decisions with the resulting operational capacity of the system. This process is computationaly expensive and therefore openCEM by default computes capacity decisions with a reduced number of hourly dispatch periods, under the assumption that if the selected hourly time periods reflect the demand and resource conditions for a given year, capacity expansion decisions will be adequate.
+# Reduced dispatch period selection
+openCEM capacity expansion calculations (i.e. new generators, storage, hybrid and interconnectors) need to be carried simultaneously with system dispatch decisions in order to evaluate the performance of the resulting operational capacity of the system.
+openCEM by default computes capacity expansion decisions with a reduced set of 168-hour hourly dispatch periods (i.e. 7 days at 1 hour intervals).
+Seven day periods allow for the modelling of the inter-day interaction between intermittent renewable generation and storage, electric vehicle charging patterns and is one of the modes in which demand cycles.
 
-## Demand data
-The operational demand data for a given year is divided into 168 consecutive hour periods (7 days) to form representative periods of demand for each region that are also sufficiently long to represent multi-day storage charge and discharge dynamics.
+openCEM select dispatch periods based on an aggregate classification of demand data (clustering) and the explicit inclusion of a peak load period and a "dark doldrum period". The aim of this selection is to include a range of demand and resource conditions that represent the demand and resource conditions for a given year.
+
+## Demand data classification (clustering)
+openCEM splits the operational data in each simulated year into 7-day/168-hour dispatch periods and concatenates the demand in NSW, QLD, SA, TAS and VIC into "individuals" of 840 "features". openCEM uses hierarchical clustering to group together individuals who are relatively similar to each other into clusters. The figure below shows an example of all the individuals in a cluster that accounts for 48% of demand weeks in 2020 (ISP 2018 Neutral data).
 
 ![Clustering](img/cluster.svg)
 
-To capture data for all regions, the demand data of all regions in a given period is joined together to form "individuals" of 840 "features". For example, an individual would be 168 hours of NSW hourly demand data starting on the 7th of January 2045, followed by 168 hours of demand data from QLD, SA, TAS and VIC.
-Each hourly demand value in this individual MW is a feature and it is compared with the same feature in other individuals, e.g. the hourly demand at midday in NSW on the Wednesday of this indivudual is compared against the Wednesday midday demand in NSW in all the other weeks in the demand data for the year.
+The number of clusters in openCEM is configurable, but by default is 6 to strike a compromise between diversity of representative dispatch periods and computational burden. For each cluster, the average is computed and the closest individual to the cluster average is selected as a representative dispatch period. In clusters with a single individual, the average and the selected individual are one and the same.
 
-openCEM uses hierarchical clustering to group similar individuals into clusters. Then the closest individual to the cluster average is selected as a representative week. By default
-openCEM obtains 6 sample weeks but this is configurable.
+Only the starting date for each representative dispatch period is returned to openCEM for capacity expansion calculations, the  
 
 ## Peak week index
 The peak week is inserted
+
 ## Dark doldrum index
 The dark doldrum week is inserted
 
-## Clustered simulation
+## Stochastic optimisation under representative weeks
 PyPS is used to compute the capacity that satisfies all weeks at the same time in their weighted averages.
 
 
