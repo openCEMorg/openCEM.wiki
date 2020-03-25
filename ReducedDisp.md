@@ -15,12 +15,16 @@ The number of clusters in openCEM is configurable, but by default is 6 to strike
 Only the starting date for each representative dispatch period is returned to openCEM for capacity expansion calculations, cluster individuals are not used in simulations.
 
 ## Peak week and peak week index
-Demand data classification typically identifies periods of high demand as single individual clusters, however it may not cover the period of greatest demand across the system in a single demand period. This may lead to an underestimation of capacity needed to maintain reliability during an extended period of high demand.
+Demand data classification typically identifies periods of high demand as single individual clusters, however it may not cover the period of greatest demand across the system in a single demand period. This may lead to an underestimation of capacity, storage and transmission needed to maintain reliability during an extended period of high demand.
+
+openCEM implements a "peak week index" which quantifies the aggregated demand across all regions with a 7 day moving average. The figure below shows the computed index for sample data.
 
 ![PeakWeek](img/peakweek.svg)
 
-## Dark doldrum index
-The dark doldrum week is inserted
+The moving average window is centered so that maxima along the index represent the middle of a weekly period of high demand. openCEM then selects a demand period that contains the peak week index maximum at approximately its halfway point. The peak week period start date is added to the set of clustered demand periods so it is considered explicitly in capacity expansion calculations.
+
+## Dark doldrums index
+Analogous to the peak week index, the dark doldrums index computes a 7 day moving average of an aggregate of the ratio of wind and solar generation potential (as described by traces) to operational demand. The objective of the dark doldrums index is to identify extended periods of low solar and wind resource (hence dark doldrums) and explicitly represent them in
 ![Doldrum](img/doldrum.svg)
 
 ## Stochastic optimisation under representative weeks
