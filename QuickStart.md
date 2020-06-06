@@ -58,9 +58,9 @@ regionret = [
   ]
 ```
 
-### `emitlimit`
+### `nem_emit_limit`
 
-The field `emitlimit` specifies a NEM wide emission limits in megatonnes (MT) per year of simulation. If the field is commented or omitted, no emission limits are enforced on the simulation.
+The field `nem_emit_limit` specifies a NEM wide emission limits in megatonnes (MT) per year of simulation. If the field is commented or omitted, no emission limits are enforced on the simulation.
 
 
 ### `cost_emit`
