@@ -21,19 +21,19 @@ openCEM implements a "peak week index" which quantifies the aggregated demand ac
 
 ![PeakWeek](img/peakweek.svg)
 
-The moving average window is centered so that maxima along the index represent the middle of a weekly period of high demand. openCEM then selects a demand period that contains the peak week index maximum at approximately its halfway point. The peak week period start date is added to the set of clustered demand periods so it is considered explicitly in capacity expansion calculations.
+The moving average window is centered so that maxima along the index represent the middle of a weekly period of high demand. openCEM then selects a demand period that contains the peak week index maximum. The peak week period start date is added to the set of clustered demand periods so that week is considered explicitly in capacity expansion calculations.
 
 ## Dark doldrums index
 The dark doldrums index computes a 7 day moving average of an aggregate of the ratio of wind and solar generation potential (as described by traces) to operational demand. The objective of the dark doldrums index is to identify extended periods where low solar and wind resource intersect with relatively high to electricity demand. This measure helps allocate sufficient dispatchable and storage
 
 ![Doldrum](img/doldrum.svg)
 
-openCEM includes a weekly dispatch period where the minimum of the dark doldrums index occurs at the halfway point. The dark doldrums dispatch period start date is added to the set of clustered demand periods so it is considered explicitly in capacity expansion calculations.
+openCEM includes a weekly dispatch period where the minimum of the dark doldrums index occurs at the period's halfway point. The dark doldrums dispatch period start date is added to the set of clustered demand periods so it is considered explicitly in capacity expansion calculations.
 
 ## Stochastic optimisation using representative periods
-openCEM employs the stochastic programming module in Pyomo PySP to set up a stochastic stochastic optimisation of capacity in each simulated year with a single stage and as many scenarios as there are representative periods (e.g. 6 demand clustered cases + 1 peak weel + 1 dark doldrum week by default).
+openCEM employs the stochastic programming module in Pyomo PySP to set up a stochastic optimisation of capacity in each simulated year with a single stage and as many scenarios as there are representative periods (e.g. 6 demand clustered cases + 1 peak week + 1 dark doldrum week by default).
 
-The stochastic program shares new generation, storage, hybrid and interconnector decision variables between scenarios, and finds a set of decisions that are feasible across all scenarios and constitute the least cost on a weighted sum of the objective in each scenario. Cluster scenarios have a weight proportional to the number of individuals in the cluster, whereas peak week and dark doldrum week only have the weight of a single week. The sum of all dispatch periods adds to 1.
+The stochastic program shares new generation, storage, hybrid and interconnector decision variables between scenarios, and finds a set of decisions that are feasible across all scenarios and constitute the least cost on a weighted sum of the objective in each scenario. Cluster scenarios have a weight proportional to the number of individuals in the cluster, whereas peak week and dark doldrum week only have the weight of a single week. The sum of all dispatch periods weights adds to 1.
 
 
 Return to [Documentation](Docs) or the [home page](Home)
