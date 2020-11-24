@@ -24,7 +24,7 @@ openCEM implements a "peak week index" which quantifies the aggregated demand ac
 The moving average window is centered so that maxima along the index represent the middle of a weekly period of high demand. openCEM then selects a demand period that contains the peak week index maximum. The peak week period start date is added to the set of clustered demand periods so that week is considered explicitly in capacity expansion calculations.
 
 ## Dark doldrums index
-The dark doldrums index computes a 7 day moving average of an aggregate of the ratio of wind and solar generation potential (as described by traces) to operational demand. The objective of the dark doldrums index is to identify extended periods where low solar and wind resource intersect with relatively high to electricity demand. This measure helps allocate sufficient dispatchable and storage
+The dark doldrums index computes a 7 day moving average of an aggregate of the ratio of wind and solar generation potential (as described by traces) to operational demand. The objective of the dark doldrums index is to identify extended periods where low solar and wind resource intersect with relatively high electricity demand. This measure helps allocate sufficient dispatchable generation and storage.
 
 ![Doldrum](img/doldrum.svg)
 
