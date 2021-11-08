@@ -35,7 +35,7 @@ Thanks to Pyomo, openCEM supports a range of open source and commercial solvers.
 
 The recommended source for CBC is the [`coincbc` package](https://anaconda.org/conda-forge/coincbc) from Anaconda Cloud, which supports fairly recent binaries for Linux and MacOS.
 
-For Windows users, the recommended source is one of the binaries in the [Bintray page for Cbc](https://bintray.com/coin-or/download/Cbc). Depending on your version of Windows, you may need to choose between the MSVC9, MSVC14 and MSVC15 versions of the binary and place the files `clp.exe` and `cbc.exe` in a folder that is listed (or added) in the `PATH` variable for the system.
+For Windows users, the recommended source is one of the binaries in the [AMPL open source solvers](https://ampl.com/products/solvers/open-source/#cbc) page. Depending on your version of Windows, you may need to choose between the [32-bit binary](https://ampl.com/dl/open/cbc/cbc-win32.zip) or the [64-bit binary](https://ampl.com/dl/open/cbc/cbc-win64.zip). Place the file `cbc.exe` in a folder that is listed in the `PATH` variable for your system, or a folder of your choice, which will need to be added to the `PATH` variable for your system.
 
 Other solvers supported by openCEM:
 
