@@ -376,6 +376,6 @@ Index | Short name          | Description
 
 ### `t`
 
-Temporal sets are defined as a sequence of timestamps with the format `YYYY-MM-DD HH:MM:SS`. Temporal data for CEMO simulations is hourly, therefore a non leap year of dispatch is defined as 8760 consecutive timestamps.
+Temporal sets are defined as a sequence of timestamps with the format `YYYY-MM-DD HH:MM:SS`. Temporal data for openCEM simulations is hourly, therefore a non leap year of dispatch is defined as 8760 consecutive timestamps.
 
 Return to the [home page](Home)
