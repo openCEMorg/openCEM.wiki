@@ -363,7 +363,16 @@ Index | Short name          | Description
 25    | 'phes_12h'          | Pumped hydro energy storage 12 hours of storage
 26    | 'battery_1h'        | Large Scale battery 1 hour of storage
 27    | 'battery_3h'        | Large Scale battery 3 hour of storage
-28    | 'coal_sc_new'       | Black coal HELE (new entrants)
+28    | 'coal_sc_new'       | Black coal HELE (new entrant)
+29    | 'brown_coal_sc_new' | Brown coal HELE (new entrant)
+30    | 'wind_offshore'     | Wind (offshore)
+31    | 'phes_24h'          | Pumped hydro energy storage 24 hours of storage
+32    | 'phes_48h'          | Pumped hydro energy storage 48 hours of storage
+33    | 'battery_4h'        | Large Scale battery 4 hours of storage
+34    | 'biomass_new'       | Biomass (new entrant)
+35    | 'ocgt_new'          | Open Cycle Gas Turbine (new entrant)
+36    | 'ccgt_new'          | Combined Cycle Gas Turbine (new entrant)
+
 
 ### `t`
 
