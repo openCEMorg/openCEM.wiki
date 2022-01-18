@@ -65,7 +65,7 @@ The field `nem_emit_limit` specifies a NEM wide emission limits in megatonnes (M
 
 ### `cost_emit`
 
-The field `cost_emit` specifies a cost penalty for emissions in dollars per kg of total emissions per year of simulation.  If the field is commented or omitted, no cost is attributed to emissions in simulations.
+The field `cost_emit` specifies a cost penalty for emissions in dollars per Ton of total emissions per year of simulation.  If the field is commented or omitted, no cost is attributed to emissions in simulations.
 
 ### `manual_intercon_build`
 The field `manual_intercon_build` specifies for each year to disable openCEM automatic interconnector expansion decisions. For example:
