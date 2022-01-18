@@ -144,7 +144,7 @@ The following variables are stored as scalar parameters:
 Parameter                    | Description
 :--------------------------- | :------------------------------------------------------------------
 `cost_unserved`              | Cost penalty $/MWh for unserved energy in any region
-`cost_emit`                  | Cost penalty in $/kg for total emissions from fuel based generators
+`cost_emit`                  | Cost penalty in $/Ton for total emissions from fuel based generators
 `cost_trans`                 | Usage cost in $/MWh for energy transmission between zones
 `all_tech_discount_rate`     | Yearly discount rate for combined investment
 `year_correction_factor`     | Scaling factors to adjust all calculations to a per year basis
